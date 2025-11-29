@@ -6,3 +6,42 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum Role {
+  USER  @map("user")
+  ADMIN @map("admin")
+}
+
+model User {
+  id          String      @id @default(uuid()) @db.Uuid
+  email       String      @unique
+  firstName   String      @map("first_name")
+  lastName    String      @map("last_name")
+  role        Role        @default(USER)
+  password    String
+  moodEntries MoodEntry[]
+  createdAt   DateTime    @default(now()) @map("created_at")
+  updatedAt   DateTime    @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Mood {
+  HAPPY   @map("happy")
+  EXCITED @map("excited")
+  NEUTRAL @map("neutral")
+  ANXIOUS @map("anxious")
+  SAD     @map("sad")
+}
+
+model MoodEntry {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  user      User     @relation(fields: [userId], references: [id])
+  mood      Mood
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("mood_entries")
+}
