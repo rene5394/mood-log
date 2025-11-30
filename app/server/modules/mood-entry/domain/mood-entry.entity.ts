@@ -4,7 +4,7 @@ export interface MoodEntry {
   id: string;
   userId: string;
   mood: MoodType;
-  note?: string;
+  note?: string | null;
   createdAt: Date;
   updatedAt: Date;
 }
